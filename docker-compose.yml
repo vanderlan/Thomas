@@ -1,0 +1,44 @@
+# Values come from .env (copy .env.example). Nothing secret is stored here.
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+  api:
+    build: ./api
+    ports:
+      - "5010:3000"
+    environment:
+      MONGODB_URI: mongodb://${MONGO_USERNAME:?set it on .env}:${MONGO_PASSWORD:?set it on .env}@mongodb:27017/?authSource=admin
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-thomas}
+      JWT_SECRET: ${JWT_SECRET:?set it on .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?set it on .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set it on .env}
+      NEWRELIC_API_KEY: ${NEWRELIC_API_KEY:-}
+      NEWRELIC_ACCOUNT_ID: ${NEWRELIC_ACCOUNT_ID:-0}
+      NEWRELIC_GRAPHQL_ENDPOINT: ${NEWRELIC_GRAPHQL_ENDPOINT:-https://api.newrelic.com/graphql}
+      ERROR_LOG_SYNC_ENABLED: ${ERROR_LOG_SYNC_ENABLED:-true}
+      ERROR_LOG_SYNC_INTERVAL_MINUTES: ${ERROR_LOG_SYNC_INTERVAL_MINUTES:-5}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+  mongodb:
+    image: mongo:7.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME:?set it on .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?set it on .env}
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  mongodb-data:
