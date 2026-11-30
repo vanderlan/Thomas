@@ -1,0 +1,27 @@
+[
+  {
+    "errorClass": "System.NullReferenceException",
+    "message": "Object reference not set",
+    "fingerprint": "c375b1b62fb94bbe96f8ea9d708fe8bf1e2895261d275f62481cfc5d0e62dbe054da3bc9e80d32fa839b0ba949d3a6ccc62c6dd6a290177c8e0b2b401fc9ce2a"
+  },
+  {
+    "errorClass": "System.Exception",
+    "message": "Order 123 not found",
+    "fingerprint": "3e2af8adcde49f6082c02c1ac5886f8f46d35cd4653d67cba7a516d26ea0809ffa32c481992d97a1b73dc4a8ecaab7235b4116530401843fecc657ce341aff53"
+  },
+  {
+    "errorClass": "  System.Exception ",
+    "message": "User 3F2504E0-4F89-11D3-9A0C-0305E82C3301 failed at 0xDEADbeef\n\t after   15ms",
+    "fingerprint": "b1bea42f28e60869415b00d1659edce7b1a61d6f5df7ce219a1a33712b00c4fcb407e98e60575b535ecd4aef7d9df327e969f55c31a20e8408ebb5ad26bc266c"
+  },
+  {
+    "errorClass": null,
+    "message": null,
+    "fingerprint": "e5829b0ffb04e769dc02906ddf06eab5d81aeccdbd51ae078c3dd54798fc770dc3c3a107347ba4056ad7b113aff10da24bc580494119eee601c6bde5a9e6b06a"
+  },
+  {
+    "errorClass": "Erro",
+    "message": "N\u00E3o foi poss\u00EDvel \u00C7\u00C3O \u0661\u0662\u0663 item_42 v0x1f",
+    "fingerprint": "69b22a53a7177f99173348d8bb71d8d0d6d10956e01b0597ce7ca58490d7bd5fd5902cd8348832d625458433cf24f4da1eeb0e6b08125abd4223f1c24dca7603"
+  }
+]
